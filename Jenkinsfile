@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         VENV = "venv"
-        DEPLOY_DIR = "/tmp/flask_deploy"
+        DEPLOY_DIR = "C:\Users\Duaa\OneDrive\Desktop\i221753_SSD_Final\Q2"
     }
 
     stages {
@@ -17,10 +17,10 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh '''
-                python3 -m venv $VENV
-                . $VENV/bin/activate
-                pip install --upgrade pip
+                bat '''
+                python -m venv %VENV%
+                call %VENV%\\Scripts\\activate
+                python -m pip install --upgrade pip
                 pip install -r requirements.txt
                 '''
             }
@@ -28,8 +28,8 @@ pipeline {
 
         stage('Run Unit Tests') {
             steps {
-                sh '''
-                . $VENV/bin/activate
+                bat '''
+                call %VENV%\\Scripts\\activate
                 pytest
                 '''
             }
@@ -37,23 +37,23 @@ pipeline {
 
         stage('Build App') {
             steps {
-                sh '''
-                mkdir -p build
-                cp app.py requirements.txt build/
+                bat '''
+                if not exist build mkdir build
+                copy app.py build\\
+                copy requirements.txt build\\
                 '''
             }
         }
 
-        stage('Deploy App (Simulated)') {
+        stage('Deploy App') {
             steps {
-                sh '''
-                rm -rf $DEPLOY_DIR
-                mkdir -p $DEPLOY_DIR
-                cp -r build/* $DEPLOY_DIR/
-                echo "Deployment completed to $DEPLOY_DIR"
+                bat '''
+                if exist %DEPLOY_DIR% rmdir /s /q %DEPLOY_DIR%
+                mkdir %DEPLOY_DIR%
+                xcopy build %DEPLOY_DIR% /E /I /Y
+                echo Deployment completed successfully
                 '''
             }
         }
     }
 }
-
