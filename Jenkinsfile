@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         VENV = "venv"
-        DEPLOY_DIR = "C:\Users\Duaa\OneDrive\Desktop\i221753_SSD_Final\Q2"
+        DEPLOY_DIR = "C:\\Users\\Duaa\\OneDrive\\Desktop\\i221753_SSD_Final\\Q2"
     }
 
     stages {
@@ -57,3 +57,4 @@ pipeline {
         }
     }
 }
+
