@@ -11,7 +11,7 @@ pipeline {
         stage('Clone Repository') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/duaa-aamir0/flask-jenkins-lab.git'
+                    url: 'https://github.com/duaa-aamir0/flask-jenkins-exam.git'
             }
         }
 
@@ -56,3 +56,4 @@ pipeline {
         }
     }
 }
+
